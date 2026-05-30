@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Noticeboard</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+  <!-- LOGIN CONTAINER -->
+
+  <div class="main-container" id="mainContainer">
+
+    <!-- LEFT SIDE -->
+    <div class="left-side">
+
+      <div class="welcome-content">
+        <h1>WELCOME TO<br> AI NOTICEBOARD!</h1>
+
+        <p>
+          Smart AI Noticeboard Management System
+          for Campus Students and Admin.
+        </p>
+      </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+    <div class="right-side">
+
+      <!-- LOGIN BOX -->
+
+      <div class="form-container" id="loginBox">
+
+        <h2>Login</h2>
+
+        <select id="userType">
+          <option value="Select Role">Select Role</option>
+          <option value="Admin">Admin</option>
+          <option value="student">Student</option>
+        </select>
+
+        <div class="input-box">
+          <input type="text" id="loginUsername" placeholder="Username">
+        </div>
+
+        <div class="input-box">
+          <input type="password" id="loginPassword" placeholder="Password">
+        </div>
+
+        <button onclick="login()">Login</button>
+
+        <p>
+          Don't have an account?
+          <span onclick="showSignup()">Sign Up</span>
+        </p>
+
+      </div>
+
+
+
+      <!-- SIGNUP BOX -->
+
+      <div class="form-container hidden" id="signupBox">
+
+        <h2>Create Account</h2>
+
+        <select id="signupRole">
+          <option value="Select Role">Select Role</option>
+          <option value="Admin">Admin</option>
+          <option value="Student">Student</option>
+        </select>
+
+        <div class="input-box">
+          <input type="text" id="signupName" placeholder="Full Name">
+        </div>
+
+        <div class="input-box">
+          <input type="email" id="signupEmail" placeholder="Email">
+        </div>
+
+        <div class="input-box">
+          <input type="password" id="signupPassword" placeholder="Password">
+        </div>
+
+        <button onclick="signupUser()">
+          Sign Up
+        </button>
+
+        <p>
+          Already have an account?
+          <span onclick="showLogin()">
+            Login
+          </span>
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+  <!-- DASHBOARD -->
+
+  <div class="dashboard hidden" id="dashboard">
+
+    <div class="dashboard-header">
+      <div class="header-left">
+        <button class="back-btn" onclick="goBack()">← Back</button>
+      </div>
+
+      <h1 id="dashboardTitle">Dashboard</h1>
+      <div class="header-right"></div>
+      <button class="logout-btn" onclick="logout()">
+        Logout
+      </button>
+    </div>
+    <!-- SEARCH BAR -->
+
+    <div class="search-box">
+
+      <input type="text" id="searchInput" placeholder="Search..." onkeyup="searchCards()">
+
+    </div>
+    <div class="dashboard-grid" id="dashboardGrid">
+    </div>
+
+  </div>
+  </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
